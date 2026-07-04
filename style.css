@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f0f2f5; color: #1c1e21; }
+.navbar { display: flex; align-items: center; justify-content: space-between; background: #1877f2; color: #fff; padding: 12px 24px; flex-wrap: wrap; gap: 10px; }
+.navbar .brand { color: #fff; font-size: 1.3em; font-weight: bold; text-decoration: none; }
+.navbar nav a, .navbar nav button { color: #fff; margin-left: 16px; text-decoration: none; }
+.navbar nav a:hover { text-decoration: underline; }
+.container { max-width: 700px; margin: 24px auto; padding: 0 16px; }
+.post-form textarea, .post-form input, .auth-form input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 8px; font-family: inherit; }
+.post-form { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.post-card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.avatar.large { width: 90px; height: 90px; }
+.avatar.placeholder { background: #1877f2; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+.username { font-weight: bold; text-decoration: none; color: #1c1e21; }
+.timestamp { font-size: 0.8em; color: #777; }
+.post-content { margin: 8px 0; white-space: pre-wrap; }
+.post-image { width: 100%; border-radius: 8px; margin-bottom: 8px; }
+.post-actions { display: flex; gap: 16px; align-items: center; border-top: 1px solid #eee; padding-top: 8px; }
+.like-btn { background: none; border: 1px solid #ccc; border-radius: 20px; padding: 6px 14px; cursor: pointer; }
+.like-btn.liked { background: #e7f3ff; border-color: #1877f2; color: #1877f2; }
+.comments { margin-top: 10px; }
+.comment { background: #f0f2f5; border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; font-size: 0.95em; }
+.comment-form { display: flex; gap: 8px; margin-top: 8px; }
+.comment-form input { flex: 1; padding: 8px; border-radius: 20px; border: 1px solid #ccc; }
+.btn { display: inline-block; background: #1877f2; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; }
+.btn.small { padding: 5px 12px; font-size: 0.9em; }
+.btn:hover { background: #145dbf; }
+.link-btn { background: none; border: none; color: #fff; cursor: pointer; text-decoration: underline; padding: 0; font: inherit; }
+.inline-form { display: inline; }
+.profile-header { display: flex; gap: 20px; align-items: center; background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+.stats { display: flex; gap: 16px; margin: 8px 0; }
+.follow-btn.following { background: #42b72a; }
+.user-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.user-card { background: #fff; padding: 16px; border-radius: 10px; text-align: center; }
+.user-card a { display: block; margin: 8px 0; text-decoration: none; color: #1c1e21; font-weight: bold; }
+.auth-form { background: #fff; padding: 20px; border-radius: 10px; max-width: 400px; }
+.messages { list-style: none; padding: 0; }
+.messages .message { padding: 10px; border-radius: 6px; margin-bottom: 10px; }
+.messages .success { background: #dcfce7; color: #166534; }
+.messages .error { background: #fee2e2; color: #991b1b; }
+footer { text-align: center; padding: 20px; color: #666; font-size: 0.9em; }

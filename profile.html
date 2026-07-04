@@ -1,0 +1,36 @@
+{% extends 'social/base.html' %}
+{% block title %}{{ profile_user.username }} - ConnectHub{% endblock %}
+{% block content %}
+    <div class="profile-header">
+        {% if profile.avatar_url %}
+            <img class="avatar large" src="{{ profile.avatar_url }}" alt="{{ profile_user.username }}">
+        {% else %}
+            <div class="avatar placeholder large">{{ profile_user.username|first|upper }}</div>
+        {% endif %}
+        <div>
+            <h1>{{ profile_user.username }}</h1>
+            <p>{{ profile.bio }}</p>
+            <div class="stats">
+                <span><strong>{{ profile.posts_count }}</strong> posts</span>
+                <span><strong>{{ profile.followers_count }}</strong> followers</span>
+                <span><strong>{{ profile.following_count }}</strong> following</span>
+            </div>
+            {% if is_own_profile %}
+                <a href="{% url 'edit_profile' %}" class="btn small">Edit Profile</a>
+            {% else %}
+                <button class="follow-btn btn small {% if is_following %}following{% endif %}"
+                        data-username="{{ profile_user.username }}"
+                        data-url="{% url 'toggle_follow' profile_user.username %}">
+                    {% if is_following %}Following{% else %}Follow{% endif %}
+                </button>
+            {% endif %}
+        </div>
+    </div>
+
+    <h2>Posts</h2>
+    {% for post in posts %}
+        {% include 'social/_post_card.html' %}
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor %}
+{% endblock %}

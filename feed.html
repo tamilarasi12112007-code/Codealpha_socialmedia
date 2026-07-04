@@ -1,0 +1,18 @@
+{% extends 'social/base.html' %}
+{% block title %}Feed - ConnectHub{% endblock %}
+{% block content %}
+    <h1>Your Feed</h1>
+
+    <form method="post" class="post-form">
+        {% csrf_token %}
+        {{ form.content }}
+        {{ form.image_url }}
+        <button type="submit" class="btn">Post</button>
+    </form>
+
+    {% for post in posts %}
+        {% include 'social/_post_card.html' %}
+    {% empty %}
+        <p>No posts yet. Follow some people from <a href="{% url 'discover' %}">Discover</a> or write your first post above!</p>
+    {% endfor %}
+{% endblock %}

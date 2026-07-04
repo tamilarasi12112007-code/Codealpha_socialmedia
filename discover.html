@@ -1,0 +1,24 @@
+{% extends 'social/base.html' %}
+{% block title %}Discover People{% endblock %}
+{% block content %}
+    <h1>Discover People</h1>
+    <div class="user-list">
+        {% for u in users %}
+            <div class="user-card">
+                {% if u.profile.avatar_url %}
+                    <img class="avatar" src="{{ u.profile.avatar_url }}" alt="{{ u.username }}">
+                {% else %}
+                    <div class="avatar placeholder">{{ u.username|first|upper }}</div>
+                {% endif %}
+                <a href="{% url 'profile' u.username %}">{{ u.username }}</a>
+                <button class="follow-btn btn small {% if u.id in following_ids %}following{% endif %}"
+                        data-username="{{ u.username }}"
+                        data-url="{% url 'toggle_follow' u.username %}">
+                    {% if u.id in following_ids %}Following{% else %}Follow{% endif %}
+                </button>
+            </div>
+        {% empty %}
+            <p>No other users yet. Invite some friends to register!</p>
+        {% endfor %}
+    </div>
+{% endblock %}
